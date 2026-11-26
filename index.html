@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Smart Traffic Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>AI SMART TRAFFIC MANAGEMENT SYSTEM</h1>
+        <p>Intelligent Traffic Monitoring & Emergency Vehicle Priority</p>
+    </div>
+
+    <div class="system-status">
+        <span class="status-dot"></span>
+        System Running
+    </div>
+</header>
+
+<main>
+
+    <!-- TRAFFIC OVERVIEW -->
+    <section class="overview">
+        <h2>Traffic Overview</h2>
+
+        <div class="overview-grid">
+
+            <div class="overview-card">
+                <h3>Total Vehicles</h3>
+                <p id="totalVehicles">0</p>
+            </div>
+
+            <div class="overview-card">
+                <h3>Traffic Density</h3>
+                <p id="overallDensity">Loading</p>
+            </div>
+
+            <div class="overview-card">
+                <h3>Emergency Status</h3>
+                <p id="emergencyStatus">Inactive</p>
+            </div>
+
+            <div class="overview-card">
+                <h3>Priority Road</h3>
+                <p id="priorityRoad">None</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- LIVE CAMERAS -->
+    <section class="camera-section">
+
+        <h2>Live Traffic Cameras</h2>
+
+        <div class="camera-grid">
+
+            <!-- NORTH -->
+            <div class="camera-card">
+
+                <div class="camera-heading">
+                    <h3>North Road</h3>
+                    <span class="camera-live">LIVE</span>
+                </div>
+
+                <img src="/video_feed/North" alt="North Camera">
+
+                <div class="camera-info">
+                    <p>Vehicles: <strong id="NorthTotal">0</strong></p>
+                    <p>Density: <strong id="NorthDensity">Low</strong></p>
+                </div>
+
+                <div class="vehicle-counts">
+                    <span>Cars: <b id="NorthCar">0</b></span>
+                    <span>Motorcycles: <b id="NorthMotorcycle">0</b></span>
+                    <span>Buses: <b id="NorthBus">0</b></span>
+                    <span>Trucks: <b id="NorthTruck">0</b></span>
+                </div>
+
+            </div>
+
+
+            <!-- SOUTH -->
+            <div class="camera-card">
+
+                <div class="camera-heading">
+                    <h3>South Road</h3>
+                    <span class="camera-live">LIVE</span>
+                </div>
+
+                <img src="/video_feed/South" alt="South Camera">
+
+                <div class="camera-info">
+                    <p>Vehicles: <strong id="SouthTotal">0</strong></p>
+                    <p>Density: <strong id="SouthDensity">Low</strong></p>
+                </div>
+
+                <div class="vehicle-counts">
+                    <span>Cars: <b id="SouthCar">0</b></span>
+                    <span>Motorcycles: <b id="SouthMotorcycle">0</b></span>
+                    <span>Buses: <b id="SouthBus">0</b></span>
+                    <span>Trucks: <b id="SouthTruck">0</b></span>
+                </div>
+
+            </div>
+
+
+            <!-- EAST -->
+            <div class="camera-card">
+
+                <div class="camera-heading">
+                    <h3>East Road</h3>
+                    <span class="camera-live">LIVE</span>
+                </div>
+
+                <img src="/video_feed/East" alt="East Camera">
+
+                <div class="camera-info">
+                    <p>Vehicles: <strong id="EastTotal">0</strong></p>
+                    <p>Density: <strong id="EastDensity">Low</strong></p>
+                </div>
+
+                <div class="vehicle-counts">
+                    <span>Cars: <b id="EastCar">0</b></span>
+                    <span>Motorcycles: <b id="EastMotorcycle">0</b></span>
+                    <span>Buses: <b id="EastBus">0</b></span>
+                    <span>Trucks: <b id="EastTruck">0</b></span>
+                </div>
+
+            </div>
+
+
+            <!-- WEST -->
+            <div class="camera-card">
+
+                <div class="camera-heading">
+                    <h3>West Road</h3>
+                    <span class="camera-live">LIVE</span>
+                </div>
+
+                <img src="/video_feed/West" alt="West Camera">
+
+                <div class="camera-info">
+                    <p>Vehicles: <strong id="WestTotal">0</strong></p>
+                    <p>Density: <strong id="WestDensity">Low</strong></p>
+                </div>
+
+                <div class="vehicle-counts">
+                    <span>Cars: <b id="WestCar">0</b></span>
+                    <span>Motorcycles: <b id="WestMotorcycle">0</b></span>
+                    <span>Buses: <b id="WestBus">0</b></span>
+                    <span>Trucks: <b id="WestTruck">0</b></span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EMERGENCY VEHICLE MONITORING -->
+    <section class="emergency-monitoring">
+
+        <h2>AI Emergency Vehicle Detection</h2>
+
+        <div class="emergency-detection-grid">
+
+            <div class="emergency-detection-card ambulance-card">
+
+                <div class="emergency-icon">+</div>
+
+                <h3>Ambulance</h3>
+
+                <p class="detection-value" id="ambulanceCount">0</p>
+
+                <span>Detected Vehicles</span>
+
+            </div>
+
+
+            <div class="emergency-detection-card firetruck-card">
+
+                <div class="emergency-icon">!</div>
+
+                <h3>Fire Truck</h3>
+
+                <p class="detection-value" id="fireTruckCount">0</p>
+
+                <span>Detected Vehicles</span>
+
+            </div>
+
+
+            <div class="emergency-detection-card">
+
+                <div class="emergency-icon">AI</div>
+
+                <h3>Detection Confidence</h3>
+
+                <p class="detection-value" id="emergencyConfidence">--</p>
+
+                <span>Latest Classification</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="emergency-details">
+
+            <h3>Emergency Detection Details</h3>
+
+            <div class="emergency-detail-grid">
+
+                <p>
+                    Vehicle Type:
+                    <strong id="detectedEmergencyType">None</strong>
+                </p>
+
+                <p>
+                    Tracking ID:
+                    <strong id="emergencyTrackingId">--</strong>
+                </p>
+
+                <p>
+                    Detection Road:
+                    <strong id="emergencyDetectionRoad">None</strong>
+                </p>
+
+                <p>
+                    Detection Status:
+                    <strong id="emergencyDetectionStatus">No Detection</strong>
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRAFFIC SIGNALS -->
+    <section class="signal-section">
+
+        <h2>Adaptive Traffic Signals</h2>
+
+        <div class="signal-grid">
+
+            <div class="signal-card">
+                <h3>North</h3>
+                <div class="light" id="NorthLight"></div>
+                <p id="NorthTime">0 sec</p>
+            </div>
+
+            <div class="signal-card">
+                <h3>South</h3>
+                <div class="light" id="SouthLight"></div>
+                <p id="SouthTime">0 sec</p>
+            </div>
+
+            <div class="signal-card">
+                <h3>East</h3>
+                <div class="light" id="EastLight"></div>
+                <p id="EastTime">0 sec</p>
+            </div>
+
+            <div class="signal-card">
+                <h3>West</h3>
+                <div class="light" id="WestLight"></div>
+                <p id="WestTime">0 sec</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EMERGENCY PRIORITY -->
+    <section class="emergency-section">
+
+        <h2>Emergency Priority Control</h2>
+
+        <div class="emergency-controls">
+
+            <select id="roadSelect">
+
+                <option value="North">North Road</option>
+                <option value="South">South Road</option>
+                <option value="East">East Road</option>
+                <option value="West">West Road</option>
+
+            </select>
+
+            <button onclick="activateEmergency()">
+                Activate Emergency
+            </button>
+
+            <button class="deactivate"
+                    onclick="deactivateEmergency()">
+
+                Deactivate Emergency
+
+            </button>
+
+        </div>
+
+        <p id="emergencyMessage"></p>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>AI-Based Smart Traffic Management System</p>
+
+    <p>
+        YOLOv8 | ByteTrack | MobileNetV3-Small |
+        Emergency Detection | Adaptive Traffic Signals
+    </p>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
